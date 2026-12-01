@@ -17,22 +17,18 @@ namespace fen {
         InvalidInput,
 
         // parseSegments
-        TooManySegments,
-        NotEnoughSegments,
+        InvalidSegmentCount,
 
         // parsePosition
-        TooManyRanks,
-        NotEnoughRanks,
+        InvalidRankCount,
         AdjacentNumbers,
-        RankOverflowed,
-        RankUnderflowed,
+        RankCorrupted,
 
         // parseCastlingRights
         WrongCastlingRightsLayout,
 
         // parseEnPassant
-        WrongEnPassantFile,
-        WrongEnPassantRank,
+        WrongEnPassant
     };
 
     inline constexpr std::size_t SegmentCount = 6;
@@ -80,7 +76,7 @@ namespace fen {
             }
 
             if (seg.count >= SegmentCount) {
-                return std::unexpected(FenError::TooManySegments);
+                return std::unexpected(FenError::InvalidSegmentCount);
             }
 
             seg.fields[seg.count++] = fenString.substr(start, end - start);
@@ -88,7 +84,7 @@ namespace fen {
         }
 
         if (seg.count < MinimalSegmentCount) {
-            return std::unexpected(FenError::NotEnoughSegments);
+            return std::unexpected(FenError::InvalidSegmentCount);
         }
         return seg;
     }
@@ -96,9 +92,13 @@ namespace fen {
     /// \brief Sets position on board from given fen segment
     /// \param placement Part of the fen containing info about piece placement
     [[nodiscard]] constexpr std::expected<BoardGrid, FenError> parsePosition(const std::string_view placement) noexcept {
+        if (placement.empty()) {
+            return std::unexpected(FenError::InvalidSegmentLength);
+        }
         BoardGrid grid{};
         std::size_t start = 0;
         u8 rank = 7;
+        u8 ranksParsed = 0;
 
         while (start < placement.size()) {
             u8 file = 0;
@@ -107,8 +107,8 @@ namespace fen {
             while (start < placement.size() && placement[start] != '/') {
                 const char chr = placement[start];
 
-                if (file >= 8) {
-                    return std::unexpected(FenError::RankOverflowed);
+                if (file >= 8) { // Rank exceeds 8 squares (squareIndex needs: rank < 8, file < 8)
+                    return std::unexpected(FenError::RankCorrupted);
                 }
 
                 if (const Piece p = piece::fromChar(chr); piece::isEmpty(p)) {
@@ -130,23 +130,20 @@ namespace fen {
                 }
                 start++;
             }
-            if (file > 8) {
-                return std::unexpected(FenError::RankOverflowed);
+            if (file != 8) {
+                return std::unexpected(FenError::RankCorrupted);
             }
-            if (file < 8) {
-                return std::unexpected(FenError::RankUnderflowed);
-            }
-
+            ranksParsed++; // '8/8/8/8/8/8/8/' that incorrect fen would pass if not for ranksParsed counter
             if (start >= placement.size()) break;
             if (rank == 0) { // if outside this loop would handle this situation
-                return std::unexpected(FenError::TooManyRanks);
+                return std::unexpected(FenError::InvalidRankCount);
             }
             rank--;
             start++;
         }
 
-        if (rank != 0) {
-            return std::unexpected(FenError::NotEnoughRanks);
+        if (ranksParsed != 8) {
+            return std::unexpected(FenError::InvalidRankCount);
         }
 
         return grid;
@@ -218,10 +215,10 @@ namespace fen {
             const char file = enPassant[0];
             const char rank = enPassant[1];
             if (file < 'a' || file > 'h') {  // Only small letters from a to h
-                return std::unexpected(FenError::WrongEnPassantFile);
+                return std::unexpected(FenError::WrongEnPassant);
             }
             if (rank != '3' && rank != '6') { // Only 3rd and 6th rank are acceptable
-                return std::unexpected(FenError::WrongEnPassantRank);
+                return std::unexpected(FenError::WrongEnPassant);
             }
             return board_config::squareIndex(static_cast<u8>(rank - '1'), static_cast<u8>(file - 'a'));
         }
@@ -229,6 +226,7 @@ namespace fen {
     }
 
     /// \brief Parses halfMove segment into a number
+    /// \note halfMove.empty() not returning std::unexpected is valid behaviour
     [[nodiscard]] constexpr std::expected<u64, FenError> parseHalfMove(const std::string_view halfMove) noexcept {
         if (halfMove.empty()) {
             return 0;
@@ -244,7 +242,8 @@ namespace fen {
         return temp;
     }
 
-    /// \brief Parses fullMove segment into a number
+    /// \brief Parses fullMove segment into a number\
+    /// \note fullMove.empty() not returning std::unexpected is valid behaviour
     [[nodiscard]] constexpr std::expected<u64, FenError> parseFullMove(const std::string_view fullMove) noexcept {
         if (fullMove.empty()) {
             return 1;
