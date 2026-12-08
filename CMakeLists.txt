@@ -30,7 +30,20 @@ add_executable(ChessPlusPlus src/main.cpp
         src/utils/Logger.cpp)
 target_link_libraries(ChessPlusPlus PRIVATE ChessCore)
 
+enable_testing()
+
+add_executable(ChessCoreTests
+        tests/main.cpp
+        tests/FenParserTests.cpp
+        tests/FenParserTests.h)
+target_link_libraries(ChessCoreTests PRIVATE ChessCore)
+target_compile_definitions(ChessCoreTests PRIVATE
+        TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/tests/data")
+
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(ChessCore PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(ChessPlusPlus PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(ChessCoreTests PRIVATE -Wall -Wextra -Wpedantic)
 endif ()
+
+add_test(NAME ChessCoreTests COMMAND ChessCoreTests)

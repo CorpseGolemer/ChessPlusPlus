@@ -8,6 +8,10 @@ cmake-build-release/
 build/
 bin/
 
+# Large local datasets
+tests/data/*
+!tests/data/lichess_fen_sample.txt
+
 # System files
 .DS_Store
 Thumbs.db
