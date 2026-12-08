@@ -2,9 +2,9 @@ name: ChessPlusPlus CI
 
 on:
   push:
-    branches: [ "main", "master", "game-logic-refactor"]
+    branches: [ "game-logic-refactor"]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [ "game-logic-refactor" ]
 
 jobs:
   build-and-test:
@@ -14,22 +14,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install SFML Linux dependencies
-        run: |
-         sudo apt-get update
-         sudo apt-get install -y \
-          libx11-dev \
-          libxrandr-dev \
-          libxcursor-dev \
-          libxi-dev \
-          libudev-dev \
-          libgl1-mesa-dev \
-          libflac-dev \
-          libogg-dev \
-          libvorbis-dev \
-          libopenal-dev \
-          libfreetype-dev
-          
       - name: Configure CMake
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
 
