@@ -13,6 +13,7 @@ add_library(ChessCore STATIC
         src/game/Board.cpp
         src/game/Castling.h
         src/game/Piece.h
+        src/game/Variant.h
 
         # FEN
         src/fen/FenParser.h
