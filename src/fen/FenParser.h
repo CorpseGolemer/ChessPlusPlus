@@ -201,7 +201,7 @@ namespace fen {
     }
 
     /// \brief Parses enPassant segment into a square
-    [[nodiscard]] constexpr std::expected<u8, FenError> parseEnPassant(const std::string_view enPassant) noexcept {
+    [[nodiscard]] constexpr std::expected<Square, FenError> parseEnPassant(const std::string_view enPassant) noexcept {
         if (enPassant.empty()) {
             return std::unexpected(FenError::InvalidSegmentLength);
         }

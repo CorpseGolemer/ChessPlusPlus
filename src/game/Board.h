@@ -17,7 +17,7 @@ class Board {
     /// \brief Castling rights
     CastlingRights castlingRights = CastlingRights::None;
     /// \brief enPassant target
-    u8 enPassantTarget = board_config::NoSquare;
+    Square enPassantTarget = board_config::NoSquare;
 
 public:
     Board() = default;
@@ -30,7 +30,7 @@ public:
     /// \param fenString Full chess position in FEN notation
     [[nodiscard]] std::expected<void, fen::FenError> loadFromFen(std::string_view fenString);
 
-    [[nodiscard]] constexpr Piece pieceAt(const u8 square) const noexcept {
+    [[nodiscard]] constexpr Piece pieceAt(const Square square) const noexcept {
         return board[square];
     }
     [[nodiscard]] constexpr Piece pieceAt(const u8 rank, const u8 file) const noexcept {
