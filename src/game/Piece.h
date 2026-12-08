@@ -29,6 +29,22 @@ namespace piece {
     static_assert(static_cast<u8>(Color::Black) == ColorMask, "Color::Black value MUST match piece::ColorMask!");
     static_assert(static_cast<u8>(PieceType::King) < TypeMask, "PieceType::King value MUST be less than piece::TypeMask!");
 
+    namespace pieces {
+        constexpr Piece WhitePawn = 0b0000'0001;
+        constexpr Piece WhiteKnight = 0b0000'0010;
+        constexpr Piece WhiteBishop = 0b0000'0011;
+        constexpr Piece WhiteRook = 0b0000'0100;
+        constexpr Piece WhiteQueen = 0b0000'0101;
+        constexpr Piece WhiteKing = 0b0000'0110;
+
+        constexpr Piece BlackPawn = 0b0000'1001;
+        constexpr Piece BlackKnight = 0b0000'1010;
+        constexpr Piece BlackBishop = 0b0000'1011;
+        constexpr Piece BlackRook = 0b0000'1100;
+        constexpr Piece BlackQueen = 0b0000'1101;
+        constexpr Piece BlackKing = 0b0000'1110;
+    }
+
     /// \brief Returns value of piece with given parameters
     [[nodiscard]] constexpr Piece create(const PieceType type, const Color color) noexcept {
         assert(type <= PieceType::King && "Attempted creating piece with invalid PieceType!");
