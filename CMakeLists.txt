@@ -36,7 +36,8 @@ enable_testing()
 add_executable(ChessCoreTests
         tests/main.cpp
         tests/FenParserTests.cpp
-        tests/FenParserTests.h)
+        tests/FenParserTests.h
+        tests/TestUtils.h)
 target_link_libraries(ChessCoreTests PRIVATE ChessCore)
 target_compile_definitions(ChessCoreTests PRIVATE
         TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/tests/data")
