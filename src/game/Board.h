@@ -52,6 +52,8 @@ namespace chess {
 
         [[nodiscard]] static bool isSquareAttacked(const BoardGrid& board, Square square, Color attacker);
 
+        [[nodiscard]] bool isSquareAttacked(Square square, Color attacker) const;
+
         [[nodiscard]] constexpr Piece pieceAt(const Square square) const noexcept {
             return board[square];
         }

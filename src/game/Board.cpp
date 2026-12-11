@@ -131,7 +131,6 @@ std::expected<std::pair<Square, Square>, BoardError> Board::validatePosition(
     return std::pair(whiteKingSquare, blackKingSquare);
 }
 
-
 bool Board::isSquareAttacked(const BoardGrid &board, const Square square, const Color attacker) {
     using namespace board_config;
     assert(square < board_config::SquareCount && "Square out of bounds!");
@@ -233,6 +232,10 @@ bool Board::isSquareAttacked(const BoardGrid &board, const Square square, const 
         }
     }
     return false;
+}
+
+bool Board::isSquareAttacked(const Square square, const Color attacker) const {
+    return isSquareAttacked(this->board, square, attacker);
 }
 
 
