@@ -5,7 +5,8 @@
 #include "../src/fen/FenParser.h"
 #include "FenParserTests.h"
 
-using namespace fen;
+using namespace chess;
+using namespace chess::fen;
 
 bool testValidFens(const std::string& content, const bool verbose) {
     std::size_t fens = 0;
@@ -77,8 +78,8 @@ static_assert(parseSegments("a b c d")->halfMove().empty());
 // parsePosition
 static_assert(fails(parsePosition(""),                                     FenError::InvalidSegmentLength));
 static_assert(parsePosition("8/8/8/8/8/8/8/8").has_value());
-static_assert(parsePosition("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR")->at(board_config::squareIndex(7,0)) == piece::fromChar('r'));
-static_assert(parsePosition("4k3/8/8/8/8/8/8/4K3")->at(board_config::squareIndex(0,4)) == piece::fromChar('K'));
+static_assert(parsePosition("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR")->at(squareIndex(7,0)) == piece::fromChar('r'));
+static_assert(parsePosition("4k3/8/8/8/8/8/8/4K3")->at(squareIndex(0,4)) == piece::fromChar('K'));
 
 static_assert(fails(parsePosition("8/8/8/8/8/8/8"),                        FenError::InvalidRankCount));
 static_assert(fails(parsePosition("8/8/8/8/8/8/8/"),                       FenError::InvalidRankCount));
@@ -129,9 +130,9 @@ static_assert(fails(parseCastlingRights("X"),                                   
 static_assert(fails(parseCastlingRights("KQkqK"),                                   FenError::WrongCastlingRightsLayout));
 
 // parseEnPassant
-static_assert(parseEnPassant("-")  == board_config::NoSquare);
-static_assert(parseEnPassant("a3") == board_config::squareIndex(2, 0));
-static_assert(parseEnPassant("h6") == board_config::squareIndex(5, 7));
+static_assert(parseEnPassant("-")  == NoSquare);
+static_assert(parseEnPassant("a3") == squareIndex(2, 0));
+static_assert(parseEnPassant("h6") == squareIndex(5, 7));
 static_assert(fails(parseEnPassant(""),                                             FenError::InvalidSegmentLength));
 static_assert(fails(parseEnPassant("e33"),                                          FenError::InvalidSegmentLength));
 static_assert(fails(parseEnPassant("e"),                                            FenError::CharacterUndefined));

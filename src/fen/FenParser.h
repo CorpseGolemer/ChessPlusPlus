@@ -5,9 +5,9 @@
 #include <charconv>
 #include <expected>
 
-#include "../game/Castling.h"
-#include "../game/Piece.h"
-#include "../utils/BoardConfig.h"
+#include "game/Castling.h"
+#include "game/Piece.h"
+#include "game/Square.h"
 
 namespace chess {
 
@@ -127,7 +127,7 @@ namespace chess {
                         }
                     }
                     else {
-                        grid[board_config::squareIndex(rank, file)] = p;
+                        grid[squareIndex(rank, file)] = p;
                         file++;
                         wasDigit = false;
                     }
@@ -210,7 +210,7 @@ namespace chess {
             }
             if (enPassant.size() == 1) {
                 if (enPassant[0] == '-') {
-                    return board_config::NoSquare;
+                    return NoSquare;
                 }
                 return std::unexpected(FenError::CharacterUndefined);
             }
@@ -223,7 +223,7 @@ namespace chess {
                 if (rank != '3' && rank != '6') { // Only 3rd and 6th rank are acceptable
                     return std::unexpected(FenError::WrongEnPassant);
                 }
-                return board_config::squareIndex(static_cast<u8>(rank - '1'), static_cast<u8>(file - 'a'));
+                return squareIndex(static_cast<u8>(rank - '1'), static_cast<u8>(file - 'a'));
             }
             return std::unexpected(FenError::InvalidSegmentLength);
         }

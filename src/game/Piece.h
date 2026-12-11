@@ -3,6 +3,8 @@
 #include "utils/Types.h"
 #include <cassert>
 namespace chess {
+    using Piece = u8;
+
     /// \brief Holds piece types
     enum class PieceType : u8 {
         None = 0b0000'0000,

@@ -9,7 +9,7 @@ namespace {
     bool validCastlingRights(const BoardGrid& board, const CastlingRights rights, const chess::Variant variant = chess::Variant::Standard) {
         if (rights == CastlingRights::None) return true;
         if (variant == chess::Variant::Standard) {
-            using namespace board_config::squares;
+            using namespace squares;
             using namespace piece::pieces;
 
             if (castling::has(rights, CastlingRights::WhiteKing)) {
@@ -34,8 +34,8 @@ namespace {
     }
 
     bool validEnPassant(const BoardGrid& board, const Square enPassantTarget, const Color sideToMove) {
-        if (enPassantTarget == board_config::NoSquare) return true;
-        const u8 rank = board_config::rankOf(enPassantTarget);
+        if (enPassantTarget == NoSquare) return true;
+        const u8 rank = rankOf(enPassantTarget);
         if (sideToMove == Color::White) {
             if (rank != 5) return false;
             const Piece piece = board[enPassantTarget - 8];
@@ -96,7 +96,6 @@ std::expected<std::pair<Square, Square>, BoardError> Board::validatePosition(
     const CastlingRights castlingRights,
     const Square enPassantTarget
 ) {
-    using namespace board_config;
     int whiteKingCount = 0;
     int blackKingCount = 0;
     Square whiteKingSquare = NoSquare;
@@ -132,8 +131,7 @@ std::expected<std::pair<Square, Square>, BoardError> Board::validatePosition(
 }
 
 bool Board::isSquareAttacked(const BoardGrid &board, const Square square, const Color attacker) {
-    using namespace board_config;
-    assert(square < board_config::SquareCount && "Square out of bounds!");
+    assert(square < SquareCount && "Square out of bounds!");
     const u8 rank = rankOf(square);
     const u8 file = fileOf(square);
     // Helps separate white and black Pawns without increase in iterations
@@ -271,7 +269,7 @@ std::string Board::toString() const {
     }
 
     result += " | EnPassantTarget: ";
-    if (this->enPassantTarget == board_config::NoSquare) result.push_back('-');
+    if (this->enPassantTarget == NoSquare) result.push_back('-');
     else {
         result.push_back(static_cast<char>(this->enPassantTarget % 8 + 'a'));
         result.push_back(static_cast<char>(this->enPassantTarget / 8 + '1'));

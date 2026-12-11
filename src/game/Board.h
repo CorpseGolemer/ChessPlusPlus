@@ -6,8 +6,8 @@
 
 #include "Castling.h"
 #include "Piece.h"
+#include "Square.h"
 #include "fen/FenParser.h"
-#include "utils/BoardConfig.h"
 
 namespace chess {
     enum class BoardError : u8 {
@@ -27,9 +27,9 @@ namespace chess {
         /// \brief Castling rights
         CastlingRights castlingRights = CastlingRights::None;
         /// \brief enPassant target
-        Square enPassantTarget = board_config::NoSquare;
+        Square enPassantTarget = NoSquare;
         /// \brief Quick accessing king positions
-        Square whiteKingSquare = board_config::NoSquare, blackKingSquare = board_config::NoSquare;
+        Square whiteKingSquare = NoSquare, blackKingSquare = NoSquare;
 
     public:
         Board() = default;
@@ -58,7 +58,7 @@ namespace chess {
             return board[square];
         }
         [[nodiscard]] constexpr Piece pieceAt(const u8 rank, const u8 file) const noexcept {
-            return board[board_config::squareIndex(rank, file)];
+            return board[squareIndex(rank, file)];
         }
 
         [[nodiscard]] std::string toString() const;

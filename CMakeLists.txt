@@ -13,13 +13,13 @@ add_library(ChessCore STATIC
         src/game/Board.cpp
         src/game/Castling.h
         src/game/Piece.h
+        src/game/Square.h
         src/game/Variant.h
 
         # FEN
         src/fen/FenParser.h
 
         # UTILS
-        src/utils/BoardConfig.h
         src/utils/Types.h
 )
 
@@ -37,7 +37,8 @@ add_executable(ChessCoreTests
         tests/main.cpp
         tests/FenParserTests.cpp
         tests/FenParserTests.h
-        tests/TestUtils.h)
+        tests/TestUtils.h
+)
 target_link_libraries(ChessCoreTests PRIVATE ChessCore)
 target_compile_definitions(ChessCoreTests PRIVATE
         TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/tests/data")
