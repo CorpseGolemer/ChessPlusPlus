@@ -264,5 +264,42 @@ namespace chess {
             }
             return temp;
         }
+
+
+        struct ParsedFen {
+            BoardGrid board;
+            Color sideToMove;
+            CastlingRights castlingRights;
+            Square enPassantSquare;
+            u64 halfMove, fullMove;
+        };
+
+        /// \brief Parses an entire FEN string
+        /// \return ParsedFen struct on success, or FenError on failure
+        [[nodiscard]] constexpr std::expected<ParsedFen, FenError> parse(const std::string_view fen) noexcept {
+            const auto segs = parseSegments(fen);
+            if (!segs) return std::unexpected(segs.error());
+
+            const auto position = parsePosition(segs->placement());
+            if (!position) return std::unexpected(position.error());
+
+            const auto sideToMove = parseSideToMove(segs->sideToMove());
+            if (!sideToMove) return std::unexpected(sideToMove.error());
+
+            const auto castlingRights = parseCastlingRights(segs->castlingRights());
+            if (!castlingRights) return std::unexpected(castlingRights.error());
+
+            const auto enPassantSquare = parseEnPassant(segs->enPassant());
+            if (!enPassantSquare) return std::unexpected(enPassantSquare.error());
+
+            const auto halfMove = parseHalfMove(segs->halfMove());
+            if (!halfMove) return std::unexpected(halfMove.error());
+
+            const auto fullMove = parseFullMove(segs->fullMove());
+            if (!fullMove) return std::unexpected(fullMove.error());
+
+            return ParsedFen(position.value(), sideToMove.value(), castlingRights.value(),
+                enPassantSquare.value(), halfMove.value(), fullMove.value());
+        }
     }
 }
