@@ -3,6 +3,8 @@
 
 #include <cassert>
 
+using namespace chess;
+
 namespace {
     bool validCastlingRights(const BoardGrid& board, const CastlingRights rights, const chess::Variant variant = chess::Variant::Standard) {
         if (rights == CastlingRights::None) return true;
@@ -49,7 +51,7 @@ namespace {
 }
 
 
-std::expected<void, std::variant<fen::FenError, BoardError>> Board::loadFromFen(const fen::Segments &segments) {
+std::expected<void, std::variant<FenError, BoardError>> Board::loadFromFen(const fen::Segments &segments) {
     const auto grid = fen::parsePosition(segments.placement());
     if (!grid) return std::unexpected(grid.error());
 
@@ -75,11 +77,11 @@ std::expected<void, std::variant<fen::FenError, BoardError>> Board::loadFromFen(
 }
 
 
-std::expected<void, std::variant<fen::FenError, BoardError>> Board::loadFromFen(const std::string_view fenString) {
-    using LoadError = std::variant<fen::FenError, BoardError>;
+std::expected<void, std::variant<FenError, BoardError>> Board::loadFromFen(const std::string_view fenString) {
+    using LoadError = std::variant<FenError, BoardError>;
 
     return fen::parseSegments(fenString)
-        .transform_error([](const fen::FenError err) noexcept -> LoadError {
+        .transform_error([](const FenError err) noexcept -> LoadError {
             return err;
         })
         .and_then([this](const fen::Segments& seg) noexcept {
@@ -128,6 +130,7 @@ std::expected<std::pair<Square, Square>, BoardError> Board::validatePosition(
     if (!validEnPassant(board, enPassantTarget, sideToMove)) return std::unexpected(BoardError::ImpossibleEnPassantTarget);
     return std::pair(whiteKingSquare, blackKingSquare);
 }
+
 
 bool Board::isSquareAttacked(const BoardGrid &board, const Square square, const Color attacker) {
     using namespace board_config;
