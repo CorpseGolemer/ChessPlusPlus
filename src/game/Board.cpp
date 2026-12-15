@@ -124,7 +124,7 @@ std::expected<std::pair<Square, Square>, BoardError> Board::validatePosition(
         }
 
     }
-    if (whiteKingCount != 1 && blackKingCount != 1) return std::unexpected(BoardError::WrongKingCount);
+    if (whiteKingCount != 1 || blackKingCount != 1) return std::unexpected(BoardError::WrongKingCount);
     if (!validCastlingRights(board, castlingRights)) return std::unexpected(BoardError::ImpossibleCastlingRights);
     if (!validEnPassant(board, enPassantTarget, sideToMove)) return std::unexpected(BoardError::ImpossibleEnPassantTarget);
     return std::pair(whiteKingSquare, blackKingSquare);
