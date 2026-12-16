@@ -2,7 +2,7 @@
 #include <iostream>
 #include <chrono>
 
-#include "../src/fen/FenParser.h"
+#include "fen/FenParser.h"
 #include "FenParserTests.h"
 
 using namespace chess;
@@ -54,14 +54,16 @@ bool testValidFens(const std::string& content, const bool verbose) {
         if (fens > 0 && sink != UINT64_MAX) {
             const double avgNs = static_cast<double>(totalTime) / static_cast<double>(fens);
             const double fensPerSec = static_cast<double>(fens) * 1e9 / static_cast<double>(totalTime);
-            std::cout << std::format("Parsed {}/{} FENs | Total: {:.2f} ms | Avg: {:.1f} ns/FEN | Throughput: {:.2f}M FEN/s",
-                validFens, fens, totalTime / 1e6, avgNs, fensPerSec / 1e6);
+            std::cout << std::format("Parsed {}/{} FENs | Total: {:.2f} ms | Avg: {:.1f} ns/FEN | Throughput: {:.2f}M FEN/s\n",
+                validFens, fens, static_cast<double>(totalTime) / 1e6, avgNs, fensPerSec / 1e6);
         }
     }
     return validFens == fens;
 }
 
-constexpr bool fails(const auto& r, FenError e) {return !r.has_value() && r.error() == e;}
+namespace {
+    constexpr bool fails(const auto& r, FenError e) {return !r.has_value() && r.error() == e;}
+}
 
 // parseSegments
 static_assert(fails(parseSegments(""),                                      FenError::InvalidSegmentCount));
